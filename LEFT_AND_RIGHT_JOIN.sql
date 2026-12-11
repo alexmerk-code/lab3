@@ -32,18 +32,7 @@ FROM public."Departments" d
 RIGHT JOIN public."Teachers" t ON d."Department_id" = t."Department_id"
 ORDER BY t."Teachers_id";
 
--- 4. Запрос, выявляющий нарушение ссылочной целостности данных
-SELECT 
-    t."Teachers_id",
-    t."Last_name",
-    t."First_name",
-    t."Middle_name",
-    t."Department_id"
-FROM public."Teachers" t
-LEFT JOIN public."Departments" d ON t."Department_id" = d."Department_id"
-WHERE d."Department_id" IS NULL;
-
--- 5. Восстановление ссылочной целостности данных
+-- 4. Восстановление ссылочной целостности данных
 DELETE FROM public."Teachers" WHERE "Department_id" = 999;
 
 ALTER TABLE public."Teachers"
